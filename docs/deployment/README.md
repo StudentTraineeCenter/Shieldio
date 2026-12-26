@@ -1,22 +1,30 @@
-# Nasazení
+# Nasazení vlastní kopie
 
-Hlavní web publikuje workflow `deploy-main-worker.yml` do Cloudflare Workers. GitHub Pages nasazení bylo odstraněno. Hlavní Worker používá [Markdown content negotiation](markdown-for-agents.md): běžně HTML, na výslovné `Accept: text/markdown` odpovídá Markdownem. Příkazy níže spouštěj z kořene repozitáře.
+Pro prohlížení stránek v počítači stačí [lokální HTTP server](../../README.md#lokální-spuštění-a-první-úprava). Vlastní veřejné nasazení vyžaduje nastavení domén, Workerů a služeb pro nový repozitář.
+
+## Co nastavit před zveřejněním
+
+1. Připrav vlastní Cloudflare účet, doménu a jména Workerů. Přepiš produkční adresy a názvy ve Wrangler konfiguracích i v `.github/workflows/`.
+2. Uprav [směrování Webu a Code](../../assets/js/platform-routes.mjs) a projdi kanonické adresy, sitemapu a odkazy na sdílené projekty.
+3. Před publikací zkontroluj kontaktní formulář na [úvodu](../../index.html), formulář na [stránce RED](../../products/RED.html) a [externí školní dotazník](../../company/dotaznik.html). Pro vlastní nasazení použij vlastní formuláře nebo je vypni.
+4. Projdi konfiguraci GitHub Actions před zapnutím nasazování. Pro svoje Workery, testovací prostředí a úložiště použij vlastní přístupové údaje a vazby.
 
 ## Konfigurace Workers
 
 | Část | Konfigurace | Worker / vstup | Assets | Custom Domain v konfiguraci |
 |---|---|---|---|---|
-| Hlavní web | [wrangler.jsonc](../../wrangler.jsonc) | `shieldio-web`, `workers/main-web.mjs` | `.`, binding `ASSETS`, Worker první | Není uvedena; napojení spravuje účet |
+| Hlavní web | [wrangler.jsonc](../../wrangler.jsonc) | `shieldio-web`, `workers/main-web.mjs` | `.`, binding `ASSETS`, Worker první | Doména se nastavuje v Cloudflare účtu |
+| Programovací editor | [wrangler.code.jsonc](../../wrangler.code.jsonc) | `shieldio-code`, `workers/code-web.mjs` | Sestavený editor a jeho assety | V konfiguraci je oficiální doména Shieldio |
+| Testovací editor | [wrangler.code-stage.jsonc](../../wrangler.code-stage.jsonc) | `shieldio-code-stage`, `workers/code-stage.mjs` | Sestavený editor a jeho assety | V konfiguraci je oficiální testovací doména Shieldio |
 
 ## OAuth pro agenty (zatím není aktivní)
 
 Příprava pro autentizované MCP rozhraní přes Cloudflare Access Managed OAuth je v [návodu k OAuth](oauth-access.md). Veřejný web a `/mcp` zůstávají anonymní; OAuth discovery začne být funkční až po vytvoření Access aplikace, nastavení AUD a team domény. Nikdy se nepublikují fiktivní autorizační/tokenové endpointy.
 
-## Workflow a spouštěče
+## Workflow převzatá z oficiálního repozitáře
 
 | Workflow | Automatické spuštění | Ruční spuštění / výsledek |
 |---|---|---|
-| GitHub Pages | Vyřazeno 25. 11. 2026 | Nasazuje se pouze hlavní Cloudflare Worker |
 | [deploy-main-worker.yml](../../.github/workflows/deploy-main-worker.yml) | Relevantní Web změny na `main` | Bezpečnost + Web testy → hlavní Web → živé ověření |
 | [test-web.yml](../../.github/workflows/test-web.yml) | Relevantní Web PR; také voláno z Web deploymentu | Úplná sada Web testů bez nasazení |
 | [deploy-platform-apps.yml](../../.github/workflows/deploy-platform-apps.yml) | Relevantní Code změny na `main`, `release/**` a PR | Bezpečnost + Code testy → na release větvi CodeStage, na main ověřené produkční vydání Code |

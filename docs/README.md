@@ -1,6 +1,6 @@
 # Dokumentace
 
-[Zpět na přehled projektu](../README.md)
+[Zpět na přehled verze pro předání](../README.md)
 
 | Téma | Dokument |
 | --- | --- |
@@ -8,8 +8,9 @@
 | Lokální vývoj, testy a překlady | [Přispívání](development/contributing.md) |
 | Logo, barvy a texty | [Značka a vzhled](development/brand.md) |
 | Režimy, Uno/Nano, bloky, OLED a sériové nástroje | [Editor Shieldio](editor/README.md) |
-| Workers, domény a GitHub Actions | [Nasazení](deployment/README.md) |
-| Podklady před launchem | [Přehled](launch/README.md) |
+| Vlastní Workers, domény a nastavení formulářů | [Nasazení](deployment/README.md) |
+
+[Podklady k uvedení projektu](launch/README.md) popisují stav oficiálního Shieldia a zahrnují otevřené body k hardwaru, formulářům a případnému prodeji.
 
 ## Záznamy kontrol
 

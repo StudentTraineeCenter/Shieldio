@@ -4,14 +4,13 @@
 
 | Složka | Obsah |
 | --- | --- |
-| [css/](css/) | Sdílený `style.css`, homepage `home.css`, editor `arduino-programming.css` a styly dalších aplikací. |
+| [css/](css/) | Sdílený `style.css`, úvodní stránka `home.css` a styly editoru `arduino-programming.css`. |
 | [js/](js/) | Ovládání webu, překlady, návody a programovací editor. |
-| [data/](data/) | Slovník `i18n.json`, vyhledávací index a data Learn. |
+| [data/](data/) | Slovník překladů `i18n.json`, vyhledávací index a verze Webu a Code. |
 | [images/](images/) | Fotografie RED, montážní kroky a ilustrační podklady. |
 | [icons/](icons/) | Loga a ikony podle [pravidel značky](../docs/development/brand.md). |
 | [code/](code/) | Ukázkové programy pro projekty. |
 | [arduino/](arduino/) | Podklady a přibalená knihovna pro webový kompilátor. |
-| [videos/](videos/) | Video ukázka RED. |
 
 ## Editor
 
