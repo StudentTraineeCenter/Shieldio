@@ -1,4 +1,4 @@
-# Shieldio Web pro předání
+# Shieldio 
 
 Tato větev obsahuje výukový web Shieldio, projekty a návody k desce RED a programovací editor. Stránky jsou v češtině a angličtině. Jako referenci k projektu můžeš použít [oficiální web Shieldio](https://shieldio.cz/), [produkční editor](https://code.shieldio.cz/instructions/blokovy-editor) a [původní repozitář](https://github.com/Shieldio/Shieldio-web).
 
